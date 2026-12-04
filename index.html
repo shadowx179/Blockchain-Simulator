@@ -1,64 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive Blockchain Simulator</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Simulator & Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Ethers.js Library for Web3 Integration -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js" type="text/javascript"></script>
 </head>
 <body>
-  <header>
-    <h1>⛓️ Blockchain Simulator & Explorer</h1>
-    <div class="controls">
-      <label for="difficulty">Mining Difficulty:</label>
-      <select id="difficulty">
-        <option value="2">2 Zeros (Fast)</option>
-        <option value="3" selected>3 Zeros (Medium)</option>
-        <option value="4">4 Zeros (Hard)</option>
-      </select>
-      <span id="chain-status" class="badge valid">Chain Valid ✓</span>
-    </div>
-  </header>
+    <div class="container">
+        <header>
+            <h1>Blockchain Simulator & Explorer</h1>
+            <div class="controls">
+                <label for="difficulty">Mining Difficulty:</label>
+                <select id="difficulty">
+                    <option value="2">2 Zeros (Fast)</option>
+                    <option value="3" selected>3 Zeros (Medium)</option>
+                    <option value="4">4 Zeros (Hard)</option>
+                </select>
+                <span id="chain-status" class="badge valid">Chain Valid ✓</span>
+                <!-- Web3 Wallet Connection Button -->
+                <button id="connectWalletBtn" class="btn-primary" onclick="connectWallet()" style="margin-left: 10px; padding: 6px 12px; background: #f39c12; color: white; border: none; border-radius: 4px; cursor: pointer;">Connect Wallet</button>
+            </div>
+        </header>
 
-  <section class="dashboard">
-    <div class="panel">
-      <h2>👛 Wallets</h2>
-      <div id="wallet-list" class="wallet-grid"></div>
-    </div>
+        <section class="dashboard">
+            <div class="panel">
+                <h2>👛 Wallets</h2>
+                <div id="wallet-list" class="wallet-grid"></div>
+            </div>
 
-    <div class="panel">
-      <h2>➕ Create Client Wallet</h2>
-      <form id="wallet-form">
-        <input type="text" id="new-wallet-name" placeholder="Client Name" required />
-        <input type="number" id="new-wallet-balance" placeholder="Initial Balance" min="0" value="100" required />
-        <button type="submit">Add Wallet</button>
-      </form>
-    </div>
-
-    <div class="panel">
-      <h2>💸 Create Transaction</h2>
-      <form id="tx-form">
-        <select id="tx-from" required></select>
-        <span>→</span>
-        <select id="tx-to" required></select>
-        <input type="number" id="tx-amount" placeholder="Amount" min="1" step="1" required />
-        <button type="submit">Add to Mempool</button>
-      </form>
-      <p id="tx-error" class="error-msg"></p>
+            <div class="panel">
+                <h2>➕ Create Client Wallet</h2>
+                <form id="wallet-form">
+                    <input type="text" id="new-wallet-name" placeholder="Client Name">
+                    <input type="number" id="new-wallet-balance" placeholder="Initial Balance">
+                    <button type="submit">Add Wallet</button>
+                </form>
+            </div>
+        </section>
     </div>
 
-    <div class="panel">
-      <h2>⏳ Mempool (<span id="mempool-count">0</span> Pending)</h2>
-      <ul id="mempool-list"></ul>
-      <button id="mine-mempool-btn" class="primary-btn">⛏️ Mine Pending Transactions</button>
-    </div>
-  </section>
-
-  <main>
-    <h2>📦 Blockchain Explorer</h2>
-    <div id="blockchain-container"></div>
-  </main>
-
-  <script src="app.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
